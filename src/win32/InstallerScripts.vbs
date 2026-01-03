@@ -41,20 +41,20 @@ public function config()
 
     home_dir= Replace(args(0), Chr(34), "")
     OS_VERSION = Replace(args(1), Chr(34), "")
-    WAZUH_MANAGER = Replace(args(2), Chr(34), "")
-    WAZUH_MANAGER_PORT = Replace(args(3), Chr(34), "")
-    WAZUH_PROTOCOL = Replace(args(4), Chr(34), "")
+    CYBERSENTINEL_MANAGER = Replace(args(2), Chr(34), "")
+    CYBERSENTINEL_MANAGER_PORT = Replace(args(3), Chr(34), "")
+    CYBERSENTINEL_PROTOCOL = Replace(args(4), Chr(34), "")
     NOTIFY_TIME = Replace(args(5), Chr(34), "")
-    WAZUH_REGISTRATION_SERVER = Replace(args(6), Chr(34), "")
-    WAZUH_REGISTRATION_PORT = Replace(args(7), Chr(34), "")
-    WAZUH_REGISTRATION_PASSWORD = Replace(args(8), Chr(34), "")
-    WAZUH_KEEP_ALIVE_INTERVAL = Replace(args(9), Chr(34), "")
-    WAZUH_TIME_RECONNECT = Replace(args(10), Chr(34), "")
-    WAZUH_REGISTRATION_CA = Replace(args(11), Chr(34), "")
-    WAZUH_REGISTRATION_CERTIFICATE = Replace(args(12), Chr(34), "")
-    WAZUH_REGISTRATION_KEY = Replace(args(13), Chr(34), "")
-    WAZUH_AGENT_NAME = Replace(args(14), Chr(34), "")
-    WAZUH_AGENT_GROUP = Replace(args(15), Chr(34), "")
+    CYBERSENTINEL_REGISTRATION_SERVER = Replace(args(6), Chr(34), "")
+    CYBERSENTINEL_REGISTRATION_PORT = Replace(args(7), Chr(34), "")
+    CYBERSENTINEL_REGISTRATION_PASSWORD = Replace(args(8), Chr(34), "")
+    CYBERSENTINEL_KEEP_ALIVE_INTERVAL = Replace(args(9), Chr(34), "")
+    CYBERSENTINEL_TIME_RECONNECT = Replace(args(10), Chr(34), "")
+    CYBERSENTINEL_REGISTRATION_CA = Replace(args(11), Chr(34), "")
+    CYBERSENTINEL_REGISTRATION_CERTIFICATE = Replace(args(12), Chr(34), "")
+    CYBERSENTINEL_REGISTRATION_KEY = Replace(args(13), Chr(34), "")
+    CYBERSENTINEL_AGENT_NAME = Replace(args(14), Chr(34), "")
+    CYBERSENTINEL_AGENT_GROUP = Replace(args(15), Chr(34), "")
     ENROLLMENT_DELAY = Replace(args(16), Chr(34), "")
 
     ' Only try to set the configuration if variables are setted
@@ -73,24 +73,24 @@ public function config()
         strText = objFile.ReadAll
         objFile.Close
 
-        If WAZUH_MANAGER <> "" or WAZUH_MANAGER_PORT <> "" or WAZUH_PROTOCOL <> "" or WAZUH_KEEP_ALIVE_INTERVAL <> "" or WAZUH_TIME_RECONNECT <> "" Then
-            If WAZUH_PROTOCOL <> "" and InStr(WAZUH_PROTOCOL,",") Then
-                protocol_list=Split(LCase(WAZUH_PROTOCOL),",")
+        If CYBERSENTINEL_MANAGER <> "" or CYBERSENTINEL_MANAGER_PORT <> "" or CYBERSENTINEL_PROTOCOL <> "" or CYBERSENTINEL_KEEP_ALIVE_INTERVAL <> "" or CYBERSENTINEL_TIME_RECONNECT <> "" Then
+            If CYBERSENTINEL_PROTOCOL <> "" and InStr(CYBERSENTINEL_PROTOCOL,",") Then
+                protocol_list=Split(LCase(CYBERSENTINEL_PROTOCOL),",")
             Else
-                protocol_list=Array(LCase(WAZUH_PROTOCOL))
+                protocol_list=Array(LCase(CYBERSENTINEL_PROTOCOL))
             End If
-            If WAZUH_MANAGER <> "" Then
+            If CYBERSENTINEL_MANAGER <> "" Then
                 Set re = new regexp
                 re.Pattern = "\s+<server>(.|\n)+?</server>"
-                If InStr(WAZUH_MANAGER,",") Then
-                    ip_list=Split(WAZUH_MANAGER,",")
+                If InStr(CYBERSENTINEL_MANAGER,",") Then
+                    ip_list=Split(CYBERSENTINEL_MANAGER,",")
                 Else
-                    ip_list=Array(WAZUH_MANAGER)
+                    ip_list=Array(CYBERSENTINEL_MANAGER)
                 End If
 
                 unique_protocol_list=get_unique_array_values(protocol_list)
 
-                if ( UBound(protocol_list) >= UBound(ip_list) And UBound(unique_protocol_list) = 0 ) Or (WAZUH_PROTOCOL = "") Or ( UBound(unique_protocol_list) = 0 And LCase(unique_protocol_list(0)) = "tcp" ) Then
+                if ( UBound(protocol_list) >= UBound(ip_list) And UBound(unique_protocol_list) = 0 ) Or (CYBERSENTINEL_PROTOCOL = "") Or ( UBound(unique_protocol_list) = 0 And LCase(unique_protocol_list(0)) = "tcp" ) Then
                     ip_list=get_unique_array_values(ip_list)
                 End If
 
@@ -119,40 +119,40 @@ public function config()
                 next
                 strText = re.Replace(strText, formatted_list)
             Else
-                If WAZUH_PROTOCOL <> "" Then
+                If CYBERSENTINEL_PROTOCOL <> "" Then
                     Set re = new regexp
                     re.Pattern = "<protocol>.*</protocol>"
                     strText = re.Replace(strText, "      <protocol>" & LCase(protocol_list(0)) & "</protocol>")
                 End If
             End If
 
-            If WAZUH_MANAGER_PORT <> "" Then ' manager server_port
+            If CYBERSENTINEL_MANAGER_PORT <> "" Then ' manager server_port
                 If InStr(strText, "<port>") > 0 Then
-                    strText = Replace(strText, "<port>1514</port>", "<port>" & WAZUH_MANAGER_PORT & "</port>")
+                    strText = Replace(strText, "<port>1514</port>", "<port>" & CYBERSENTINEL_MANAGER_PORT & "</port>")
                 End If
 
             End If
 
-            If WAZUH_KEEP_ALIVE_INTERVAL <> "" Then
+            If CYBERSENTINEL_KEEP_ALIVE_INTERVAL <> "" Then
                 If InStr(strText, "<notify_time>") > 0 Then
                     Set re = new regexp
                     re.Pattern = "<notify_time>.*</notify_time>"
                     re.Global = True
-                    strText = re.Replace(strText, "<notify_time>" & WAZUH_KEEP_ALIVE_INTERVAL & "</notify_time>")
+                    strText = re.Replace(strText, "<notify_time>" & CYBERSENTINEL_KEEP_ALIVE_INTERVAL & "</notify_time>")
                 End If
             End If
 
-            If WAZUH_TIME_RECONNECT <> "" Then 'TODO fix the - and use _
+            If CYBERSENTINEL_TIME_RECONNECT <> "" Then 'TODO fix the - and use _
                 If InStr(strText, "<time-reconnect>") > 0 Then
                     Set re = new regexp
                     re.Pattern = "<time-reconnect>.*</time-reconnect>"
                     re.Global = True
-                    strText = re.Replace(strText, "<time-reconnect>" & WAZUH_TIME_RECONNECT & "</time-reconnect>")
+                    strText = re.Replace(strText, "<time-reconnect>" & CYBERSENTINEL_TIME_RECONNECT & "</time-reconnect>")
                 End If
             End If
         End If
 
-        If WAZUH_REGISTRATION_SERVER <> "" or WAZUH_REGISTRATION_PORT <> "" or WAZUH_REGISTRATION_PASSWORD <> "" or WAZUH_REGISTRATION_CA <> "" or WAZUH_REGISTRATION_CERTIFICATE <> "" or WAZUH_REGISTRATION_KEY <> "" or WAZUH_AGENT_NAME <> "" or WAZUH_AGENT_GROUP <> "" or ENROLLMENT_DELAY <> "" Then
+        If CYBERSENTINEL_REGISTRATION_SERVER <> "" or CYBERSENTINEL_REGISTRATION_PORT <> "" or CYBERSENTINEL_REGISTRATION_PASSWORD <> "" or CYBERSENTINEL_REGISTRATION_CA <> "" or CYBERSENTINEL_REGISTRATION_CERTIFICATE <> "" or CYBERSENTINEL_REGISTRATION_KEY <> "" or CYBERSENTINEL_AGENT_NAME <> "" or CYBERSENTINEL_AGENT_GROUP <> "" or ENROLLMENT_DELAY <> "" Then
             enrollment_list = "    <enrollment>" & vbCrLf
             enrollment_list = enrollment_list & "      <enabled>yes</enabled>" & vbCrLf
             enrollment_list = enrollment_list & "    </enrollment>" & vbCrLf
@@ -160,39 +160,39 @@ public function config()
 
             strText = Replace(strText, "  </client>", enrollment_list)
 
-            If WAZUH_REGISTRATION_SERVER <> "" Then
-                strText = Replace(strText, "    </enrollment>", "      <manager_address>" & WAZUH_REGISTRATION_SERVER & "</manager_address>"& vbCrLf &"    </enrollment>")
+            If CYBERSENTINEL_REGISTRATION_SERVER <> "" Then
+                strText = Replace(strText, "    </enrollment>", "      <manager_address>" & CYBERSENTINEL_REGISTRATION_SERVER & "</manager_address>"& vbCrLf &"    </enrollment>")
             End If
 
-            If WAZUH_REGISTRATION_PORT <> "" Then
-                strText = Replace(strText, "    </enrollment>", "      <port>" & WAZUH_REGISTRATION_PORT & "</port>"& vbCrLf &"    </enrollment>")
+            If CYBERSENTINEL_REGISTRATION_PORT <> "" Then
+                strText = Replace(strText, "    </enrollment>", "      <port>" & CYBERSENTINEL_REGISTRATION_PORT & "</port>"& vbCrLf &"    </enrollment>")
             End If
 
-            If WAZUH_REGISTRATION_PASSWORD <> "" Then
+            If CYBERSENTINEL_REGISTRATION_PASSWORD <> "" Then
                 Set objFile = objFSO.CreateTextFile(home_dir & "authd.pass", ForWriting)
-                objFile.WriteLine WAZUH_REGISTRATION_PASSWORD
+                objFile.WriteLine CYBERSENTINEL_REGISTRATION_PASSWORD
                 objFile.Close
                 strText = Replace(strText, "    </enrollment>", "      <authorization_pass_path>authd.pass</authorization_pass_path>"& vbCrLf &"    </enrollment>")
             End If
 
-            If WAZUH_REGISTRATION_CA <> "" Then
-                strText = Replace(strText, "    </enrollment>", "      <server_ca_path>" & WAZUH_REGISTRATION_CA & "</server_ca_path>"& vbCrLf &"    </enrollment>")
+            If CYBERSENTINEL_REGISTRATION_CA <> "" Then
+                strText = Replace(strText, "    </enrollment>", "      <server_ca_path>" & CYBERSENTINEL_REGISTRATION_CA & "</server_ca_path>"& vbCrLf &"    </enrollment>")
             End If
 
-            If WAZUH_REGISTRATION_CERTIFICATE <> "" Then
-                strText = Replace(strText, "    </enrollment>", "      <agent_certificate_path>" & WAZUH_REGISTRATION_CERTIFICATE & "</agent_certificate_path>"& vbCrLf &"    </enrollment>")
+            If CYBERSENTINEL_REGISTRATION_CERTIFICATE <> "" Then
+                strText = Replace(strText, "    </enrollment>", "      <agent_certificate_path>" & CYBERSENTINEL_REGISTRATION_CERTIFICATE & "</agent_certificate_path>"& vbCrLf &"    </enrollment>")
             End If
 
-            If WAZUH_REGISTRATION_KEY <> "" Then
-                strText = Replace(strText, "    </enrollment>", "      <agent_key_path>" & WAZUH_REGISTRATION_KEY & "</agent_key_path>"& vbCrLf &"    </enrollment>")
+            If CYBERSENTINEL_REGISTRATION_KEY <> "" Then
+                strText = Replace(strText, "    </enrollment>", "      <agent_key_path>" & CYBERSENTINEL_REGISTRATION_KEY & "</agent_key_path>"& vbCrLf &"    </enrollment>")
             End If
 
-            If WAZUH_AGENT_NAME <> "" Then
-                strText = Replace(strText, "    </enrollment>", "      <agent_name>" & WAZUH_AGENT_NAME & "</agent_name>"& vbCrLf &"    </enrollment>")
+            If CYBERSENTINEL_AGENT_NAME <> "" Then
+                strText = Replace(strText, "    </enrollment>", "      <agent_name>" & CYBERSENTINEL_AGENT_NAME & "</agent_name>"& vbCrLf &"    </enrollment>")
             End If
 
-            If WAZUH_AGENT_GROUP <> "" Then
-                strText = Replace(strText, "    </enrollment>", "      <groups>" & WAZUH_AGENT_GROUP & "</groups>"& vbCrLf &"    </enrollment>")
+            If CYBERSENTINEL_AGENT_GROUP <> "" Then
+                strText = Replace(strText, "    </enrollment>", "      <groups>" & CYBERSENTINEL_AGENT_GROUP & "</groups>"& vbCrLf &"    </enrollment>")
             End If
 
             If ENROLLMENT_DELAY <> "" Then
@@ -339,7 +339,7 @@ public function config()
     objFile.WriteLine strNewText
     objFile.Close
 
-    SetWazuhPermissions()
+    SetCyberSentinelPermissions()
 
     config = 0
 
@@ -365,12 +365,12 @@ Public Function CheckSvcRunning()
         Session.Property("OSSECRUNNING") = state
     End If
 
-    SERVICE = "WazuhSvc"
+    SERVICE = "CyberSentinelSvc"
     Set svc = wmi.ExecQuery("Select * from Win32_Service where Name = '" & SERVICE & "'")
 
     If svc.Count <> 0 Then
         state = wmi.Get("Win32_Service.Name='" & SERVICE & "'").State
-        Session.Property("WAZUHRUNNING") = state
+        Session.Property("CYBERSENTINELRUNNING") = state
     End If
 
 	CheckSvcRunning = 0
@@ -384,13 +384,13 @@ Public Function KillGUITask()
 
 End Function
 
-Public Function StartWazuhSvc()
+Public Function StartCyberSentinelSvc()
 	Set WshShell = CreateObject("WScript.Shell")
-    StartSvc = "NET START WazuhSvc"
+    StartSvc = "NET START CyberSentinelSvc"
     WshShell.run StartSvc, 0, True
 End Function
 
-Public Function SetWazuhPermissions()
+Public Function SetCyberSentinelPermissions()
     strArgs = Session.Property("CustomActionData")
     args = Split(strArgs, "/+/")
 
@@ -455,10 +455,10 @@ Public Function CreateDumpRegistryKey()
     Set objServices = objLocator.ConnectServer(".", "root\default", "", "", , , , objCtx)
     Set oReg = objServices.Get("StdRegProv")
 
-    strKeyPath = "SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\wazuh-agent.exe"
+    strKeyPath = "SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\cybersentinel-agent.exe"
 
     oReg.CreateKey HKEY_LOCAL_MACHINE, strKeyPath
-    oReg.SetExpandedStringValue HKEY_LOCAL_MACHINE, strKeyPath, "DumpFolder",  "%LOCALAPPDATA%\WazuhCrashDumps"
+    oReg.SetExpandedStringValue HKEY_LOCAL_MACHINE, strKeyPath, "DumpFolder",  "%LOCALAPPDATA%\CyberSentinelCrashDumps"
     oReg.SetDWORDValue HKEY_LOCAL_MACHINE, strKeyPath, "DumpType", 2
 
     Set objCtx = Nothing

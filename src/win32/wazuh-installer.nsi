@@ -22,28 +22,28 @@
 !define MUI_UNICON uninstall.ico
 !define VERSION "4.14.1"
 !define REVISION "rc2"
-!define NAME "Wazuh"
-!define SERVICE "WazuhSvc"
+!define NAME "CyberSentinel"
+!define SERVICE "CyberSentinelSvc"
 
 ; output file
 !ifndef OutFile
-    !define OutFile "wazuh-agent-${VERSION}.exe"
+    !define OutFile "cybersentinel-agent-${VERSION}.exe"
 !endif
 
 Var is_upgrade
 
 Name "${NAME} Windows Agent v${VERSION}"
-BrandingText "Copyright (C) 2015, Wazuh Inc."
+BrandingText "Copyright (C) 2015, CyberSentinel Security"
 OutFile "${OutFile}"
 
 VIProductVersion "4.14.1.0"
 VIAddVersionKey ProductName "${NAME}"
-VIAddVersionKey CompanyName "Wazuh Inc."
-VIAddVersionKey LegalCopyright "2023 - Wazuh Inc."
-VIAddVersionKey FileDescription "Wazuh Agent installer"
+VIAddVersionKey CompanyName "CyberSentinel Security"
+VIAddVersionKey LegalCopyright "2023 - CyberSentinel Security"
+VIAddVersionKey FileDescription "CyberSentinel Agent installer"
 VIAddVersionKey FileVersion "${VERSION}"
 VIAddVersionKey ProductVersion "${VERSION}"
-VIAddVersionKey InternalName "Wazuh Agent"
+VIAddVersionKey InternalName "CyberSentinel Agent"
 VIAddVersionKey OriginalFilename "${OutFile}"
 
 InstallDir "$PROGRAMFILES\ossec-agent"
@@ -139,7 +139,7 @@ Function .onInit
 FunctionEnd
 
 ; main install section
-Section "Wazuh Agent (required)" MainSec
+Section "CyberSentinel Agent (required)" MainSec
     ; set install type and cwd
     SectionIn RO
     SetOutPath $INSTDIR
@@ -185,8 +185,8 @@ Section "Wazuh Agent (required)" MainSec
     CreateDirectory "$INSTDIR\ruleset\sca"
 
     ; install files
-    File wazuh-agent.exe
-    File wazuh-agent-eventchannel.exe
+    File cybersentinel-agent.exe
+    File cybersentinel-agent-eventchannel.exe
     File default-ossec.conf
     File manage_agents.exe
     File /oname=win32ui.exe os_win32ui.exe
@@ -227,22 +227,22 @@ Section "Wazuh Agent (required)" MainSec
     FileOpen $0 "$INSTDIR\active-response\active-responses.log" w
     FileClose $0
 
-    ; use appropriate version of "wazuh-agent.exe"
+    ; use appropriate version of "cybersentinel-agent.exe"
     ${If} ${AtLeastWinVista}
-        Delete "$INSTDIR\wazuh-agent.exe"
-        Rename "$INSTDIR\wazuh-agent-eventchannel.exe" "$INSTDIR\wazuh-agent.exe"
+        Delete "$INSTDIR\cybersentinel-agent.exe"
+        Rename "$INSTDIR\cybersentinel-agent-eventchannel.exe" "$INSTDIR\cybersentinel-agent.exe"
     ${Else}
-        Delete "$INSTDIR\wazuh-agent-eventchannel.exe"
+        Delete "$INSTDIR\cybersentinel-agent-eventchannel.exe"
     ${Endif}
 
     ; write registry keys
     WriteRegStr HKLM SOFTWARE\ossec "Install_Dir" "$INSTDIR"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "DisplayName" "${NAME} Agent"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "DisplayVersion" "${VERSION}"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "Publisher" "Wazuh"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "Publisher" "CyberSentinel"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "DisplayIcon" '"$INSTDIR\favicon.ico"'
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "HelpLink" "https://wazuh.com"
-    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "URLInfoAbout" "https://wazuh.com"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "HelpLink" "https://cybersentinel.com"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "URLInfoAbout" "https://cybersentinel.com"
     WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OSSEC" "UninstallString" '"$INSTDIR\uninstall.exe"'
     ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
     IntFmt $0 "0x%08X" $0
@@ -341,7 +341,7 @@ Section "Wazuh Agent (required)" MainSec
 
     ; install OSSEC service
     ServiceInstall:
-        nsExec::ExecToLog '"$INSTDIR\wazuh-agent.exe" install-service'
+        nsExec::ExecToLog '"$INSTDIR\cybersentinel-agent.exe" install-service'
         Pop $0
         ${If} $0 <> 1
             MessageBox MB_ABORTRETRYIGNORE|MB_ICONSTOP "$\r$\n\
@@ -420,7 +420,7 @@ Section "Uninstall"
     ; uninstall the services
     ; this also stops the service as well so it should be done early
     ServiceUninstall:
-        nsExec::ExecToLog '"$INSTDIR\wazuh-agent.exe" uninstall-service'
+        nsExec::ExecToLog '"$INSTDIR\cybersentinel-agent.exe" uninstall-service'
         Pop $0
         ${If} $0 <> 1
             MessageBox MB_ABORTRETRYIGNORE|MB_ICONSTOP "$\r$\n\
@@ -477,7 +477,7 @@ Section "Uninstall"
     DeleteRegKey HKLM SOFTWARE\OSSEC
 
     ; remove files and uninstaller
-    Delete "$INSTDIR\wazuh-agent.exe"
+    Delete "$INSTDIR\cybersentinel-agent.exe"
     Delete "$INSTDIR\agent-auth.exe"
     Delete "$INSTDIR\manage_agents.exe"
     Delete "$INSTDIR\ossec.conf"

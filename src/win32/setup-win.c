@@ -29,8 +29,8 @@ int main(int argc, char **argv)
         return (0);
     }
 
-    /* Configure Wazuh for automatic startup */
-    system("sc config WazuhSvc start= auto");
+    /* Configure CyberSentinel for automatic startup */
+    system("sc config CyberSentinelSvc start= auto");
 
     /* Change permissions */
     if (checkVista()) {

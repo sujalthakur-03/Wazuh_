@@ -24,9 +24,9 @@
     verification can be executed in local_start.
 **************************************************************************************/
 
-static LPTSTR g_lpszServiceName        = "WazuhSvc";
-static LPTSTR g_lpszServiceDisplayName = "Wazuh";
-static LPTSTR g_lpszServiceDescription = "Wazuh Windows Agent";
+static LPTSTR g_lpszServiceName        = "CyberSentinelSvc";
+static LPTSTR g_lpszServiceDisplayName = "CyberSentinel";
+static LPTSTR g_lpszServiceDescription = "CyberSentinel Agent";
 
 static SERVICE_STATUS          ossecServiceStatus;
 static SERVICE_STATUS_HANDLE   ossecServiceStatusHandle;
